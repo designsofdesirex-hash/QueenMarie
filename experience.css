@@ -1,0 +1,121 @@
+/* Language control */
+#language{border:1px solid var(--line);border-radius:50%;width:42px;height:42px;font-size:13px;letter-spacing:.04em;transition:background .24s,color .24s}
+.settings{gap:12px}
+.privacy #language{margin-left:auto;margin-right:18px}
+:lang(de) #wishlist h2{font-size:min(5.9vw,110px)}
+:lang(de) .networks a{overflow-wrap:anywhere}
+:lang(de) #socials h2,:lang(de) #gallery h2{font-size:min(11vw,125px)}
+:lang(de) #invitation{font-size:min(6vw,10svh)}
+@media(min-width:1081px) and (max-width:1330px){
+ nav{gap:2.1vw;left:49%}
+ nav a{font-size:13px}
+}
+@media(max-width:1080px){
+ nav.open{left:50%;max-height:calc(100dvh - var(--nav));overflow:auto;justify-content:flex-start}
+ nav.open a{min-height:52px}
+}
+@media(max-width:900px) and (orientation:portrait){
+ :lang(de) #invitation{font-size:min(12vw,6svh)}
+}
+@media(max-width:800px){
+ #language{width:38px;height:38px}
+ :lang(de) #wishlist h2{font-size:13vw}
+ :lang(de) #gallery h2,:lang(de) #socials h2{font-size:14vw}
+}
+@media(max-width:540px){
+ .settings{gap:9px}
+ #themes{width:54px;font-size:0;gap:0;padding:0}
+ #language{font-size:12px}
+ :lang(de) .networks a{font-size:13px}
+ :lang(de) .networks svg:last-child{display:none}
+ .privacy #language{margin-right:9px}
+}
+/* Booking */
+header.compact{background:var(--bg)}
+#booking{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr minmax(350px,470px);align-items:center;gap:6vw;padding:clamp(82px,10vw,175px) max(7vw,calc((100% - 1230px)/2));background:linear-gradient(125deg,var(--bg),var(--layer));border-top:1px solid var(--line)}
+.booking-halo{position:absolute;inset:-15%;z-index:-1;background:radial-gradient(ellipse at 70% 38%,var(--cast),transparent 55%)}
+.booking-halo:before{content:'';position:absolute;left:9%;bottom:4%;height:77%;aspect-ratio:300/630;mask:url(rose.svg) center/contain no-repeat;background:var(--accent);opacity:.11}
+.booking-copy h2{font-size:clamp(58px,6.5vw,105px);white-space:normal}
+.booking-copy em{display:block;width:max-content;font-size:1.28em;line-height:1;height:auto;margin-left:.55em}
+.booking-copy p{max-width:38ch;color:var(--muted);line-height:1.55;margin:26px 0 30px;font-size:clamp(16px,1.2vw,19px)}
+.services{border:0;padding:0;margin:0;min-width:0}
+.services label{position:relative;scroll-margin-block:18px}
+.services input{top:50%;right:18px;margin:0}
+.services legend,.services input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.services label{cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 10px;border-top:1px solid var(--line);transition:background-color .24s,color .22s}
+.services label:last-child{border-bottom:1px solid var(--line)}
+.services input:focus-visible~i{outline:2px solid var(--ink);outline-offset:4px}
+.services label span{font:400 clamp(22px,2.1vw,34px)/1.14 Moda,Georgia,serif;letter-spacing:-.045em}
+.services small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.services i{width:21px;height:21px;border-radius:50%;border:1px solid var(--muted);display:grid;place-items:center;transition:border-color .2s,background-color .2s}
+@media(hover:hover){
+ .services label:hover{background-color:color-mix(in srgb,var(--ink) 3%,transparent)}
+ .services label:hover i{border-color:var(--accent)}
+}
+.services label:has(:checked){color:var(--accent);background-color:color-mix(in srgb,var(--accent) 6%,transparent)}
+.services label::before{content:'';position:absolute;inset:-1px 0 auto;height:1px;background:var(--accent);opacity:0;transform:scaleX(0);transform-origin:left;transition:transform .36s var(--curve),opacity .2s}
+.services label:has(:checked)::before{transform:scaleX(1);opacity:.65}
+.services input:checked~i{background:var(--accent);border-color:var(--accent)}
+.services i::after{content:'';width:5px;height:10px;border:solid var(--button);border-width:0 2px 2px 0;opacity:0;transform:translateY(-1px) rotate(45deg) scale(.65);transition:opacity .14s,transform .24s var(--curve)}
+.services input:checked~i::after{opacity:1;transform:translateY(-1px) rotate(45deg);transition-delay:45ms}
+.appointment{min-width:0;padding:clamp(20px,2.5vw,40px);background:linear-gradient(135deg,color-mix(in srgb,var(--bg) 78%,transparent),var(--bg));border:1px solid color-mix(in srgb,var(--accent) 36%,transparent);border-radius:26px;box-shadow:0 25px 85px #0002}
+.request-heading,.booking-actions,.appointment label{display:flex;align-items:center;gap:12px}
+.request-heading svg{color:var(--accent)}
+.request-heading h3{font:400 clamp(32px,3vw,50px)/1.15 Moda,serif;letter-spacing:-.055em;margin:0}
+.appointment label{justify-content:space-between;margin:25px 0 10px}
+#details{box-sizing:border-box;width:100%;display:block;resize:vertical;padding:15px;border-radius:12px;background:#0002;color:var(--ink);border:1px solid var(--line);font:16px/1.45 DM,Arial,sans-serif;min-height:110px}
+#details::placeholder{color:var(--muted);opacity:.85}
+#details{transition:border-color .22s,box-shadow .22s}
+#details:focus{outline:2px solid transparent;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+.draft{padding:23px 0 18px;border-bottom:1px solid var(--line)}
+#request{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;line-height:1.55;max-height:180px;overflow:auto;user-select:text}
+.send-help,.copy-status{font-size:14px;line-height:1.5;color:var(--muted);margin:18px 0}
+.copy-status{margin:12px 0 0}
+.copy-status:empty{display:none}
+.booking-actions>*{flex:1;min-height:50px;height:auto;align-self:stretch;padding:12px 8px;font-size:14px;gap:6px}
+.booking-actions svg{width:16px}
+#copy-request:disabled{opacity:.46;cursor:default;box-shadow:none;transform:none}
+@media(max-width:1050px){
+ #booking{gap:4vw;padding-inline:5vw}
+ .booking-actions{flex-direction:column}
+}
+@media(max-width:900px){
+ #booking{grid-template-columns:minmax(0,550px);justify-content:center;gap:30px;padding:65px 6vw}
+ .booking-copy h2{margin-top:15px;font-size:min(11.4vw,66px)}
+ .booking-copy em{display:inline-block;margin:0;font-size:1.14em}
+ .booking-copy p{margin:22px 0}
+ .services label{gap:12px;padding:16px 9px}
+ .booking-actions{flex-direction:row}
+}
+@media(max-width:470px){
+ .booking-actions{flex-direction:column;gap:9px}
+ .services label span{font-size:clamp(18px,5.2vw,24px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:page-out .19s ease-in both}
+ ::view-transition-new(root){animation:page-in .38s var(--curve) both}
+ main[tabindex],.privacy main{animation:page-in .65s var(--curve) both}
+ .primary,.circle,.outline,#themes,#language,#enter{transition:translate .32s var(--curve),transform .26s var(--curve),scale .22s var(--curve),background-color .22s,color .22s,border-color .22s,box-shadow .26s}
+ :is(.primary,.circle,.outline,#themes,#language):not(:disabled):active{scale:.985;transition-duration:.09s}
+ .services label span{transition:translate .28s var(--curve)}
+ .services input:checked~span{translate:2px}
+ .booking-halo,.still img,.ribbon,.silk,.couture{transition:translate .6s var(--curve)}
+ .booking-halo,.ribbon,.silk{translate:0 var(--drift,0px)}
+ .still img{scale:1.08;translate:0 var(--drift,0px)}
+ .tile .crop img{translate:var(--px,0px) var(--py,0px);transition:translate .45s var(--curve),transform .8s var(--curve)}
+ .appointment.reveal{transition-delay:.09s}
+ .tile.reveal{transition-delay:var(--stagger,0ms)}
+ .cursor-light{position:fixed;z-index:12;pointer-events:none;inset:0 auto auto 0;width:310px;height:310px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 8%,transparent),transparent);opacity:0;transition:opacity .32s}
+ .cursor-light.active{opacity:1}
+}
+@keyframes page-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes page-out{to{opacity:0;transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .cursor-light{display:none}
+ ::view-transition-group(*){animation:none}
+}
+.booking-actions .outline{margin:0}
+@media(max-width:900px){.booking-copy.reveal{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){.couture{pointer-events:auto}}
