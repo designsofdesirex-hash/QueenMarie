@@ -5,28 +5,12 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
 const pad = n => String(n).padStart(2,'0');
 
-// Navigation and palette
-const themeButton = $('#themes'), menuButton = $('#hamburger'), menu = $('#nav');
+// Navigation
+const menuButton = $('#hamburger'), menu = $('#nav');
 function panels(which) {
   menu.classList.toggle('open',which === 'menu');
   menuButton.setAttribute('aria-expanded',which === 'menu');
 }
-const themeKeys = Object.keys(siteThemes);
-function syncTheme(){
-  const key = root.dataset.theme;
-  const next = themeKeys[(themeKeys.indexOf(key)+1)%themeKeys.length];
-  themeButton.title = root.lang==='de' ? 'Farbschema ändern' : 'Current theme: '+siteThemes[key]+'. Switch to '+siteThemes[next];
-  themeButton.setAttribute('aria-label',themeButton.title);
-  $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
-  themeButton.onclick = () => {
-    root.dataset.theme = next;
-    try { localStorage.setItem('queenmarie-theme',next); } catch {}
-    syncTheme();
-    panels();
-  };
-}
-syncTheme();
-document.addEventListener('languagechange',syncTheme);
 menuButton.onclick = () => panels(menu.classList.contains('open') ? '' : 'menu');
 document.addEventListener('click', e => {if(!e.target.closest('.settings')) panels()});
 document.addEventListener('keydown', e => {

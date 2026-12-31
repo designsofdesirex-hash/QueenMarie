@@ -2,18 +2,10 @@
 @font-face{font-family:Script;src:url(fonts/pinyon-script.woff2);font-display:swap}
 @font-face{font-family:DM;src:url(fonts/dm-sans.woff2);font-weight:400 700;font-display:swap}
 :root{--nav:92px;--pad:5.3vw;--curve:cubic-bezier(.2,.78,.25,1)}
-/* Split each tinted surface in the golden ratio between base and secondary colour. */
-[data-theme=emerald]{
- color-scheme:dark;--bg:#003e30;--light:#007858;--ink:#fff;--accent:#ff9138;--button:#171006;
- --muted:#c8eae0;--compare:#fff;--seg2:#56dcb0;--positive:#83ffcf;--negative:#ffb396;
-}
+/* Fixed black palette for the short edition. */
 [data-theme=jet]{
  color-scheme:dark;--bg:#060607;--light:#393a3e;--ink:#e1e1e3;--accent:#ff3544;--button:#080808;
  --muted:#bcbec3;--compare:#e1e1e3;--seg2:#888b93;--positive:#fff;--negative:#ff6873;
-}
-[data-theme=navy]{
- color-scheme:dark;--bg:#08142c;--light:#203960;--ink:#faf6ee;--accent:#ff656b;--button:#08142c;
- --muted:#ccd4e5;--compare:#faf6ee;--seg2:#8ca9d6;--positive:#acd9ff;--negative:#ff969b;
 }
 [data-theme]{
  --cast:color-mix(in srgb,var(--light) 61.8%,var(--bg));
@@ -40,10 +32,10 @@ nav a{position:relative;padding:13px 0;font-size:14px;letter-spacing:.035em}
 nav a::after{position:absolute;content:'';background:var(--accent);bottom:4px;height:1px;width:100%;transform:scaleX(0);transition:transform .35s var(--curve)}
 nav a:is([aria-current],:hover)::after{transform:scaleX(1)}
 nav a[aria-current]{color:var(--accent)}
-.settings,.swatches,#themes,.label,.links,.counter,.gifts,.networks,.viewerNav{display:flex;align-items:center}
+.settings,.label,.links,.counter,.gifts,.networks,.viewerNav{display:flex;align-items:center}
 .settings{position:relative}
-#themes,.circle,.outline{border:1px solid color-mix(in srgb,currentColor 43%,transparent);border-radius:100px;transition:color .3s,background .3s,transform .35s var(--curve),border-color .3s}
-#themes{font-size:13px;gap:11px;padding:0 16px;height:42px;background:color-mix(in srgb,var(--bg) 19%,transparent);backdrop-filter:blur(10px)}
+.circle,.outline{border:1px solid color-mix(in srgb,currentColor 43%,transparent);border-radius:100px;transition:color .3s,background .3s,transform .35s var(--curve),border-color .3s}
+
 .swatches i{border-radius:50%;width:15px;height:15px;background:var(--accent);border:1px solid color-mix(in srgb,var(--bg) 45%,transparent)}
 .swatches i+i{margin-left:-5px}
 .swatches i:first-child{background:var(--light)}
@@ -337,7 +329,7 @@ dialog[open]{display:grid;place-items:center;animation:arrive .3s var(--curve)}
  .tile:hover img{transform:scale(1.03)}
 }
 @media(hover:hover){
- .circle:hover,.outline:hover,#themes:hover,#language:hover{background-color:color-mix(in srgb,var(--ink) 8%,transparent);border-color:color-mix(in srgb,var(--ink) 78%,transparent)}
+ .circle:hover,.outline:hover,#language:hover{background-color:color-mix(in srgb,var(--ink) 8%,transparent);border-color:color-mix(in srgb,var(--ink) 78%,transparent)}
  :is(.networks,.giftlist) a:hover::after{transform:scaleX(1);opacity:.7}
  .tile:hover .zoom{opacity:1;translate:0}
  .networks a:hover,.giftlist a:hover,.textlink:hover{color:var(--accent)}
@@ -349,7 +341,7 @@ dialog[open]{display:grid;place-items:center;animation:arrive .3s var(--curve)}
 }
 @media(max-width:800px){
  :root{--nav:78px}.brand svg{width:50px}.settings{gap:20px}
- #themes{height:38px;padding:0 13px;font-size:12px;gap:9px}
+
 }
 @media(max-width:1080px){
  #hamburger{display:flex;width:30px;height:40px;flex-direction:column;gap:7px}
